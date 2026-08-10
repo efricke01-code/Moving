@@ -35,3 +35,27 @@ npm run dev      # start the dev server
 npm run build    # type-check and build for production
 npm run lint      # run oxlint
 ```
+
+## Deploying on Render
+
+This repo includes a `render.yaml` Blueprint that publishes the app as a static
+site. To create the Render service:
+
+1. Push this repository to GitHub (already done if you're reading this on GitHub).
+2. In the [Render dashboard](https://dashboard.render.com), click **New** →
+   **Blueprint**.
+3. Connect your GitHub account if you haven't already, then select this
+   repository (`Moving`).
+4. Render will detect `render.yaml` and propose a **Static Site** named
+   `moving-hq` with:
+   - Build command: `npm ci && npm run build`
+   - Publish directory: `dist`
+   - A catch-all rewrite to `/index.html` (required for client-side routing)
+5. Click **Apply** to create the service. Render will run the build and deploy
+   automatically, then redeploy on every push to the connected branch.
+
+Alternatively, create the static site manually (**New** → **Static Site**)
+using the same build command and publish directory, without the Blueprint.
+
+No environment variables or backend services are required — the app persists
+all data in the browser's `localStorage`.
